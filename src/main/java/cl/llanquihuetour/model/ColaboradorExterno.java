@@ -8,8 +8,8 @@ public class ColaboradorExterno extends Persona implements Registrable {
         this.trabajo = "No especificado";
     }
 
-    public ColaboradorExterno(String nombre, String empresa, String trabajo) {
-        super(nombre, empresa);
+    public ColaboradorExterno(String nombre, String rut, String empresa, String trabajo) {
+        super(nombre, rut, empresa);
         this.trabajo = trabajo;
     }
 
@@ -23,12 +23,13 @@ public class ColaboradorExterno extends Persona implements Registrable {
 
     @Override
     public String mostrarResumen() {
-        return "[COLABORADOR] Nombre: " + super.getNombre() + " | Trabajo: " + trabajo;
+        return "[COLABORADOR] Nombre: " + super.getNombre() + " | Rut: " + super.getRut() + " | Empresa: " + super.getEmpresa() + " | Trabajo: " + trabajo;
     }
 
     @Override
     public String toString() {
         return "ColaboradorExterno{" +
+                "rut='" + super.getRut() + '\'' +
                 "trabajo='" + trabajo + '\'' +
                 '}';
     }
