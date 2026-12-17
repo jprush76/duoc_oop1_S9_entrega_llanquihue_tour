@@ -29,6 +29,10 @@ public class Guia extends Persona implements Registrable {
         this.especialidad = especialidad;
     }
 
+    /**
+     * Override el metodo de la interfaz implementada (Registrable)
+     * @return
+     */
     @Override
     public String mostrarResumen() {
         return "[GUÍA] Nombre: " + super.getNombre() + " | Rut: " + super.getRut() + " | Empresa: " + super.getEmpresa() + " | Especialidad: " + especialidad;

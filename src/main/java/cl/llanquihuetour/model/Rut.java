@@ -4,6 +4,7 @@ import cl.llanquihuetour.exceptions.RutInvalidoException;
 
 /**
  * Clase Rut
+ * Encapsulamiento de la funcionalidad y validación de Rut.
  */
 public class Rut {
     private final int numero;

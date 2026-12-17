@@ -1,5 +1,9 @@
 package cl.llanquihuetour.model;
 
+/**
+ * Clase ColaboradorExterno
+ * Hereda de Persona e implementa Interfaz Registrable
+ */
 public class ColaboradorExterno extends Persona implements Registrable {
     private String trabajo;
 
@@ -21,6 +25,10 @@ public class ColaboradorExterno extends Persona implements Registrable {
         this.trabajo = trabajo;
     }
 
+    /**
+     * Override el metodo de la interfaz implementada (Registrable)
+     * @return
+     */
     @Override
     public String mostrarResumen() {
         return "[COLABORADOR] Nombre: " + super.getNombre() + " | Rut: " + super.getRut() + " | Empresa: " + super.getEmpresa() + " | Trabajo: " + trabajo;
