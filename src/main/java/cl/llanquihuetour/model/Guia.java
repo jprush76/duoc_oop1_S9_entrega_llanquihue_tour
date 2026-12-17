@@ -1,5 +1,9 @@
 package cl.llanquihuetour.model;
 
+/**
+ * Clase Guia.
+ * Hereda de Persona e implementa Interfaz Registrable
+ */
 public class Guia extends Persona implements Registrable {
     private String especialidad;
 
@@ -8,8 +12,8 @@ public class Guia extends Persona implements Registrable {
         this.especialidad = "Sin Especialidad";
     }
 
-    public Guia(String nombre, String empresa, String especialidad) {
-        super(nombre, empresa);
+    public Guia(String nombre, String rut, String empresa, String especialidad) {
+        super(nombre, rut, empresa);
         this.especialidad = especialidad;
     }
 
@@ -27,12 +31,13 @@ public class Guia extends Persona implements Registrable {
 
     @Override
     public String mostrarResumen() {
-        return "[GUÍA] Nombre: " + super.getNombre() + " | Especialidad: " + especialidad;
+        return "[GUÍA] Nombre: " + super.getNombre() + " | Rut: " + super.getRut() + " | Empresa: " + super.getEmpresa() + " | Especialidad: " + especialidad;
     }
 
     @Override
     public String toString() {
         return "Guia{" +
+                "rut='" + super.getRut() + '\'' +
                 "especialidad='" + especialidad + '\'' +
                 '}';
     }
