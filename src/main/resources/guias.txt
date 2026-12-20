@@ -1,0 +1,6 @@
+rut;nombre;empresa;especialidad
+55555555-5;Juan Perez;Latitud Sur;Alta Montaña
+22222222-2;Angélica Ramos;Patagonia Premium;Trekking
+11111111-1;Alex Dinamarca;Turistik;Viñedos y Gastronomía
+33333333-3;Margaret Watson;Latam Tours;Trekking
+99999999-9;Alonso Fabregas;turistik;Navegación

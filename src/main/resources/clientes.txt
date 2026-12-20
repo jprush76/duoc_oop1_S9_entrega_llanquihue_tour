@@ -1,0 +1,4 @@
+rut;nombre;empresa;contactoEmergencia;necesidadesEspeciales
+55555555-5;Alberto Espino;Turistik;Paula Engell;No aplica
+5555555-5;Javiera Lana;Turistik;Jorge Bustamante;Celiaca
+
