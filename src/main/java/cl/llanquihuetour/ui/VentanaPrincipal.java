@@ -1,9 +1,13 @@
 package cl.llanquihuetour.ui;
 
-import cl.llanquihuetour.data.GestorEntidades;
+import cl.llanquihuetour.data.*;
 import cl.llanquihuetour.model.ColaboradorExterno;
 import cl.llanquihuetour.model.Guia;
 import cl.llanquihuetour.model.Vehiculo;
+import cl.llanquihuetour.service.ClienteService;
+import cl.llanquihuetour.service.ColaboradorService;
+import cl.llanquihuetour.service.GuiaService;
+import cl.llanquihuetour.service.VehiculoService;
 
 import java.awt.BorderLayout;
 import java.awt.GridBagConstraints;
@@ -11,9 +15,9 @@ import java.awt.GridBagLayout;
 import java.awt.Insets;
 import javax.swing.*;
 import java.awt.GridLayout;
+import java.nio.file.Path;
 
 public class VentanaPrincipal extends JFrame {
-    int cantRegistros = 0;
     private JTextField txtUno;
     private JTextField txtDos;
     private JTextField txtTres;
@@ -21,16 +25,23 @@ public class VentanaPrincipal extends JFrame {
     private JLabel lblDos;
     private JLabel lblTres;
     private JTextArea listaEntidades;
-    private JLabel lblRegistros;
     private JComboBox<String> cmbTipo;
     private GestorEntidades ge;
+    GuiaService guiaService = new GuiaService();
+    ColaboradorService colaboradorService = new ColaboradorService();
+    VehiculoService vehiculoService = new VehiculoService();
+    ClienteService clienteService = new ClienteService();
 
     public VentanaPrincipal() {
         ge = new GestorEntidades();
+
+        // Carga data de archivo guias.txt
+        cargaDataDeArchivos();
+
         setTitle("Llanquihue Tour | Gestión de recursos");
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setSize(520, 430);
-        setMinimumSize(new java.awt.Dimension(480, 400));
+        setSize(800, 700);
+        setMinimumSize(new java.awt.Dimension(640, 550));
         setLocationRelativeTo(null);
 
         JPanel contenido = new JPanel(new BorderLayout(8, 8));
@@ -46,7 +57,9 @@ public class VentanaPrincipal extends JFrame {
 
         JScrollPane panelLista = new JScrollPane(listaEntidades);
         contenido.add(panelLista, BorderLayout.CENTER);
-        contenido.add(crearPanelInferior(), BorderLayout.SOUTH);
+
+
+        cargarResumen(ge);
     }
 
     private JPanel crearFormulario() {
@@ -65,7 +78,7 @@ public class VentanaPrincipal extends JFrame {
         formulario.add(new JLabel("Tipo:"), restricciones);
 
         cmbTipo = new JComboBox<>(
-                new String[]{"Guía", "Vehículo", "Colaborador Externo"}
+                new String[]{"Guía", "Vehículo", "Colaborador Externo", "Clientes"}
         );
 
         txtUno = new JTextField(20);
@@ -122,19 +135,46 @@ public class VentanaPrincipal extends JFrame {
         panel.add(campo, restricciones);
     }
 
-    private JPanel crearPanelInferior() {
-        JPanel panel = new JPanel(new BorderLayout());
-        lblRegistros = new JLabel("Registros: " + cantRegistros);
-        panel.add(lblRegistros, BorderLayout.CENTER);
-
-        return panel;
-    }
 
     public void limpiarCampos() {
         txtUno.setText("");
         txtDos.setText("");
         txtTres.setText("");
         cmbTipo.setSelectedIndex(0);
+    }
+
+    public void cargaDataDeArchivos() {
+        // Guias
+        try {
+            guiaService.agregarTodosGuias(new GestorGuias().cargarGuias(Path.of("src/main/resources", "guias.txt")));
+            ge.agregarTodos(guiaService.getListarTodosGuias());
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        // Colaboradores
+        try {
+            colaboradorService.agregarTodosColaboradores(new GestorColaboradores().cargarColaboradores(Path.of("src/main/resources", "colaboradores.txt")));
+            ge.agregarTodos(colaboradorService.getListarTodosColaboradores());
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        // Vehiculos
+        try {
+            vehiculoService.agregarTodosVehiculos(new GestorVehiculos().cargarVehiculos(Path.of("src/main/resources", "vehiculos.txt")));
+            ge.agregarTodos(vehiculoService.getListarTodosVehiculos());
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        // Clientes
+        try {
+            clienteService.agregarTodosClientes(new GestorClientes().cargarClientes(Path.of("src/main/resources", "clientes.txt")));
+            ge.agregarTodos(clienteService.getListarTodosClientes());
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
     }
 
     public void registrarEntidad(GestorEntidades ge) {
@@ -163,7 +203,7 @@ public class VentanaPrincipal extends JFrame {
             txtDos.requestFocusInWindow();
             throw new IllegalArgumentException("La Especialidad del Guía es obligatoria");
         }
-        ge.agregar( new Guia(txtUno.getText(), txtDos.getText(), txtTres.getText()));
+        //ge.agregar( new Guia(txtUno.getText(), txtDos.getText(), txtTres.getText()));
     }
 
     public void agregarColaborador(GestorEntidades ge) {
@@ -180,7 +220,7 @@ public class VentanaPrincipal extends JFrame {
             txtDos.requestFocusInWindow();
             throw new IllegalArgumentException("El trabajo del Colaborador es obligatorio");
         }
-        ge.agregar( new ColaboradorExterno(txtUno.getText(), txtDos.getText(), txtTres.getText()));
+        //ge.agregar( new ColaboradorExterno(txtUno.getText(), txtDos.getText(), txtTres.getText()));
     }
 
     public void agregarVehiculo(GestorEntidades ge) {
@@ -213,10 +253,12 @@ public class VentanaPrincipal extends JFrame {
         ge.agregar( new Vehiculo(txtUno.getText(), txtDos.getText(), asientos));
     }
 
+    public void cargarResumen(GestorEntidades ge) {
+        listaEntidades.setText(ge.generarResumen());
+    }
+
     public void actualizarResumen(GestorEntidades ge) {
         listaEntidades.setText(ge.generarResumen());
-        cantRegistros++;
-        lblRegistros.setText("Registros:" + cantRegistros);
         limpiarCampos();
     }
 
