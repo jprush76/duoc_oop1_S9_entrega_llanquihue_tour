@@ -1,6 +1,6 @@
-rut;nombre;empresa;especialidad
-55555555-5;Juan Perez;Latitud Sur;Alta Montaña
-22222222-2;Angélica Ramos;Patagonia Premium;Trekking
-11111111-1;Alex Dinamarca;Turistik;Viñedos y Gastronomía
-33333333-3;Margaret Watson;Latam Tours;Trekking
-99999999-9;Alonso Fabregas;turistik;Navegación
+nombre;rut;empresa;especialidad
+Juan Perez;55555555-5;Latitud Sur;Alta Montaña
+Angélica Ramos;22222222-2;Patagonia Premium;Trekking
+Alex Dinamarca;11111111-1;Turistik;Viñedos y Gastronomía
+Margaret Watson;33333333-3;Latam Tours;Trekking
+Alonso Fabregas;99999999-9;turistik;Navegación
