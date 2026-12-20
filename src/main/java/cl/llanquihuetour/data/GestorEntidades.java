@@ -1,17 +1,19 @@
 package cl.llanquihuetour.data;
 
-import cl.llanquihuetour.model.ColaboradorExterno;
-import cl.llanquihuetour.model.Guia;
-import cl.llanquihuetour.model.Registrable;
-import cl.llanquihuetour.model.Vehiculo;
+import cl.llanquihuetour.model.*;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class GestorEntidades {
     private ArrayList<Registrable> entidades;
 
     public GestorEntidades() {
         this.entidades = new ArrayList<>();
+    }
+
+    public void agregarTodos(List<Registrable> nuevos) {
+        entidades.addAll(nuevos);
     }
 
     public void agregar(Registrable item) {
@@ -23,6 +25,7 @@ public class GestorEntidades {
         int cantGuias = 0;
         int cantVehiculos = 0;
         int cantColaboradores = 0;
+        int cantClientes = 0;
 
         for (Registrable item : this.entidades) {
             sb.append(item.mostrarResumen()).append("\n");
@@ -33,9 +36,11 @@ public class GestorEntidades {
                 cantVehiculos++;
             } else if (item instanceof ColaboradorExterno) {
                 cantColaboradores++;
+            } else if (item instanceof Cliente) {
+                cantClientes++;
             }
         }
-        sb.append("\n").append("Total Guias: ").append(cantGuias).append(" | Total Vehiculos: ").append(cantVehiculos).append(" | Total Colaboradores: ").append(cantColaboradores);
+        sb.append("\n").append("Total Guias: ").append(cantGuias).append(" | Total Vehiculos: ").append(cantVehiculos).append(" | Total Colaboradores: ").append(cantColaboradores).append(" | Total Clientes: ").append(cantClientes).append("\n");
         return sb.toString();
     }
 }
