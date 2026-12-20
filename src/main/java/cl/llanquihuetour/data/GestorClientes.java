@@ -19,7 +19,7 @@ public class GestorClientes {
                 if(datos.length != 5) throw new IllegalArgumentException("Cantidad de columnas no corresponde.");
                 listaClientes.add(new Cliente(datos[0].trim(), datos[1].trim(), datos[2].trim(), datos[3].trim(), datos[4].trim()));
             } catch (IllegalArgumentException error) {
-                System.out.println("Fila " + (i + 1) + "ignorada: " + error.getMessage());
+                System.out.println("[CLIENTES] Fila " + (i + 1) + " ignorada: " + error.getMessage());
             }
         }
         return listaClientes;

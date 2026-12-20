@@ -19,7 +19,7 @@ public class GestorVehiculos {
                 if(datos.length != 3) throw new IllegalArgumentException("Cantidad de columnas no corresponde.");
                 listaVehiculos.add(new Vehiculo(datos[0].trim(), datos[1].trim(), Integer.parseInt(datos[2].trim()) ));
             } catch (IllegalArgumentException error) {
-                System.out.println("Fila " + (i + 1) + "ignorada: " + error.getMessage());
+                System.out.println("[VEHICULOS] Fila " + (i + 1) + " ignorada: " + error.getMessage());
             }
         }
         return listaVehiculos;

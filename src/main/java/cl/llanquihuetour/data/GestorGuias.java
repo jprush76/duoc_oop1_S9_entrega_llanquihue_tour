@@ -19,7 +19,7 @@ public class GestorGuias {
                 if(datos.length != 4) throw new IllegalArgumentException("Cantidad de columnas no corresponde.");
                 listaDeGuias.add(new Guia(datos[0].trim(), datos[1].trim(), datos[2].trim(), datos[3].trim()));
             } catch (IllegalArgumentException error) {
-                System.out.println("Fila " + (i + 1) + "ignorada: " + error.getMessage());
+                System.out.println("[GUIAS] Fila " + (i + 1) + " ignorada: " + error.getMessage());
             }
         }
         return listaDeGuias;

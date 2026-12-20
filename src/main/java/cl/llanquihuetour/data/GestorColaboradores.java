@@ -19,7 +19,7 @@ public class GestorColaboradores {
                 if(datos.length != 4) throw new IllegalArgumentException("Cantidad de columnas no corresponde.");
                 listaColaboradores.add(new ColaboradorExterno(datos[0].trim(), datos[1].trim(), datos[2].trim(), datos[3].trim()));
             } catch (IllegalArgumentException error) {
-                System.out.println("Fila " + (i + 1) + "ignorada: " + error.getMessage());
+                System.out.println("[COLABORADORES] Fila " + (i + 1) + " ignorada: " + error.getMessage());
             }
         }
         return listaColaboradores;
