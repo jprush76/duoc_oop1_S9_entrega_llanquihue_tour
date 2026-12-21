@@ -19,6 +19,10 @@ import java.awt.GridLayout;
 import java.nio.file.Path;
 import java.awt.CardLayout;
 
+/**
+ * Clase de Ventana Principal
+ * Muestra la ventana con todos sus componentes.
+ */
 public class VentanaPrincipal extends JFrame {
     private CardLayout cardLayout;
     private JPanel panelCampos;
@@ -172,6 +176,10 @@ public class VentanaPrincipal extends JFrame {
         panel.add(Box.createVerticalGlue(), restricciones);
     }
 
+    /**
+     * Metodo que crea el panel del Guia con todos sus campos para agregar.
+     * @return JPanel
+     */
     private JPanel crearPanelGuia() {
 
         JPanel panel = new JPanel(new GridBagLayout());
@@ -192,6 +200,10 @@ public class VentanaPrincipal extends JFrame {
         return panel;
     }
 
+    /**
+     * Metodo que crea el panel del Colaborador con todos sus campos para agregar.
+     * @return JPanel
+     */
     private JPanel crearPanelColaborador() {
 
         JPanel panel = new JPanel(new GridBagLayout());
@@ -212,6 +224,10 @@ public class VentanaPrincipal extends JFrame {
         return panel;
     }
 
+    /**
+     * Metodo que crea el panel del Vehiculo con todos sus campos para agregar.
+     * @return JPanel
+     */
     private JPanel crearPanelVehiculo() {
 
         JPanel panel = new JPanel(new GridBagLayout());
@@ -230,6 +246,10 @@ public class VentanaPrincipal extends JFrame {
         return panel;
     }
 
+    /**
+     * Metodo que crea el panel del Cliente con todos sus campos para agregar.
+     * @return JPanel
+     */
     private JPanel crearPanelCliente() {
 
         JPanel panel = new JPanel(new GridBagLayout());
@@ -252,13 +272,7 @@ public class VentanaPrincipal extends JFrame {
         return panel;
     }
 
-    private void agregarCampo(
-            JPanel panel,
-            GridBagConstraints restricciones,
-            JLabel etiqueta,
-            JTextField campo,
-            int fila
-    ) {
+    private void agregarCampo( JPanel panel, GridBagConstraints restricciones, JLabel etiqueta, JTextField campo, int fila) {
         restricciones.gridwidth = 1;
         restricciones.gridx = 0;
         restricciones.gridy = fila;
@@ -270,12 +284,20 @@ public class VentanaPrincipal extends JFrame {
         panel.add(campo, restricciones);
     }
 
+    /**
+     * Metodo de apoyo para limpiar los textboxes
+     * @param campos
+     */
     private void limpiarTextFields(JTextField... campos) {
         for (JTextField campo : campos) {
             campo.setText("");
         }
     }
 
+    /**
+     * Metodo que limpia los campos, dependiendo de la entidad que este seleccionada
+     * en el Combobox inicial
+     */
     public void limpiarCampos() {
         String entidadSeleccionada = cmbTipo.getSelectedItem().toString();
 
@@ -322,6 +344,9 @@ public class VentanaPrincipal extends JFrame {
         }
     }
 
+    /**
+     * Metodo que carga la información desde los archivos de texto en carpeta resources.
+     */
     public void cargaDataDeArchivos() {
         // Guias
         try {
@@ -384,6 +409,11 @@ public class VentanaPrincipal extends JFrame {
         return true;
     }
 
+    /**
+     * Metodo que agrega el guia al gestor de entidades
+     * @param ge
+     * @return
+     */
     public boolean agregarGuia(GestorEntidades ge) {
         if (!validarCampo(txtGuiaNombre, "El nombre del Guía es obligatorio")) {
             return false;
@@ -412,6 +442,11 @@ public class VentanaPrincipal extends JFrame {
         return true;
     }
 
+    /**
+     * Metodo que agrega el colaborador al gestor de entidades
+     * @param ge
+     * @return
+     */
     public boolean agregarColaborador(GestorEntidades ge) {
         if (!validarCampo(txtColaboradorNombre, "El nombre del Colaborador es obligatorio")) {
             return false;
@@ -440,6 +475,11 @@ public class VentanaPrincipal extends JFrame {
         return true;
     }
 
+    /**
+     * Metodo que agrega el vehiculo al gestor de entidades
+     * @param ge
+     * @return
+     */
     public boolean agregarVehiculo(GestorEntidades ge) {
         if (!validarCampo(txtVehiculoMarca, "La marca es obligatoria")) {
             return false;
@@ -476,6 +516,11 @@ public class VentanaPrincipal extends JFrame {
         return true;
     }
 
+    /**
+     * Metodo que agrega el cliente al gestor de entidades
+     * @param ge
+     * @return
+     */
     public boolean agregarCliente(GestorEntidades ge) {
 
         if (!validarCampo(txtClienteNombre, "El nombre del Cliente es obligatorio")) {
