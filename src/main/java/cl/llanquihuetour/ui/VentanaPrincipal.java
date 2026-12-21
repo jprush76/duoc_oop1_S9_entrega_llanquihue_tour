@@ -3,6 +3,7 @@ package cl.llanquihuetour.ui;
 import cl.llanquihuetour.data.*;
 import cl.llanquihuetour.model.ColaboradorExterno;
 import cl.llanquihuetour.model.Guia;
+import cl.llanquihuetour.model.Cliente;
 import cl.llanquihuetour.model.Vehiculo;
 import cl.llanquihuetour.service.ClienteService;
 import cl.llanquihuetour.service.ColaboradorService;
@@ -16,14 +17,36 @@ import java.awt.Insets;
 import javax.swing.*;
 import java.awt.GridLayout;
 import java.nio.file.Path;
+import java.awt.CardLayout;
 
 public class VentanaPrincipal extends JFrame {
-    private JTextField txtUno;
-    private JTextField txtDos;
-    private JTextField txtTres;
-    private JLabel lblUno;
-    private JLabel lblDos;
-    private JLabel lblTres;
+    private CardLayout cardLayout;
+    private JPanel panelCampos;
+
+    // Campos del Guía
+    private JTextField txtGuiaNombre;
+    private JTextField txtGuiaRut;
+    private JTextField txtGuiaEmpresa;
+    private JTextField txtGuiaEspecialidad;
+
+    // Campos del Colaborador Externo
+    private JTextField txtColaboradorNombre;
+    private JTextField txtColaboradorRut;
+    private JTextField txtColaboradorEmpresa;
+    private JTextField txtColaboradorTrabajo;
+
+    // Campos del Vehículo
+    private JTextField txtVehiculoMarca;
+    private JTextField txtVehiculoModelo;
+    private JTextField txtVehiculoCapacidad;
+
+    // Campos del Cliente
+    private JTextField txtClienteNombre;
+    private JTextField txtClienteRut;
+    private JTextField txtClienteEmpresa;
+    private JTextField txtClienteContactoEmergencia;
+    private JTextField txtClienteNecesidadesEspeciales;
+
     private JTextArea listaEntidades;
     private JComboBox<String> cmbTipo;
     private GestorEntidades ge;
@@ -78,23 +101,29 @@ public class VentanaPrincipal extends JFrame {
         formulario.add(new JLabel("Tipo:"), restricciones);
 
         cmbTipo = new JComboBox<>(
-                new String[]{"Guía", "Vehículo", "Colaborador Externo", "Clientes"}
+                new String[]{"Guía", "Vehículo", "Colaborador Externo", "Cliente"}
         );
-
-        txtUno = new JTextField(20);
-        txtDos = new JTextField(20);
-        txtTres = new JTextField(20);
-        lblUno = new JLabel("Nombre:");
-        lblDos = new JLabel("Empresa:");
-        lblTres = new JLabel("Especialidad:");
 
         restricciones.gridx = 1;
         restricciones.weightx = 1;
         formulario.add(cmbTipo, restricciones);
 
-        agregarCampo(formulario, restricciones, lblUno, txtUno, 1);
-        agregarCampo(formulario, restricciones, lblDos, txtDos, 2);
-        agregarCampo(formulario, restricciones, lblTres, txtTres, 3);
+        cardLayout = new CardLayout();
+        panelCampos = new JPanel(cardLayout);
+
+        // Agregar los paneles de las entidades
+        panelCampos.add(crearPanelGuia(), "Guía");
+        panelCampos.add(crearPanelVehiculo(), "Vehículo");
+        panelCampos.add(crearPanelColaborador(), "Colaborador Externo");
+        panelCampos.add(crearPanelCliente(), "Cliente");
+
+        // Incorporar CardLayout al formulario
+        restricciones.gridx = 0;
+        restricciones.gridy = 1;
+        restricciones.gridwidth = 2;
+        restricciones.weightx = 1;
+
+        formulario.add(panelCampos, restricciones);
 
         // Botones del formulario
         JButton botonRegistrar = new JButton("Registrar");
@@ -105,16 +134,122 @@ public class VentanaPrincipal extends JFrame {
         panelBotones.add(botonLimpiar);
 
         restricciones.gridx = 0;
-        restricciones.gridy = 4;
+        restricciones.gridy = 2; //4
         restricciones.gridwidth = 2;
         restricciones.weightx = 1;
 
+        formulario.add(panelBotones, restricciones);
+
+        // Listeners
         botonLimpiar.addActionListener(e -> limpiarCampos());
         botonRegistrar.addActionListener(e -> registrarEntidad(ge));
         cmbTipo.addActionListener(e -> nuevaSeleccionEntidad());
-        formulario.add(panelBotones, restricciones);
 
         return formulario;
+    }
+
+    private GridBagConstraints crearRestricciones() {
+
+        GridBagConstraints restricciones = new GridBagConstraints();
+
+        restricciones.insets = new Insets(3, 3, 3, 3);
+        restricciones.fill = GridBagConstraints.HORIZONTAL;
+        restricciones.anchor = GridBagConstraints.NORTHWEST;
+
+        return restricciones;
+    }
+
+    private void agregarEspacioInferior(JPanel panel, int fila) {
+
+        GridBagConstraints restricciones = new GridBagConstraints();
+
+        restricciones.gridx = 0;
+        restricciones.gridy = fila;
+        restricciones.gridwidth = 2;
+        restricciones.weighty = 1;
+        restricciones.fill = GridBagConstraints.VERTICAL;
+
+        panel.add(Box.createVerticalGlue(), restricciones);
+    }
+
+    private JPanel crearPanelGuia() {
+
+        JPanel panel = new JPanel(new GridBagLayout());
+
+        GridBagConstraints restricciones = crearRestricciones();
+
+        txtGuiaNombre = new JTextField(20);
+        txtGuiaRut = new JTextField(20);
+        txtGuiaEmpresa = new JTextField(20);
+        txtGuiaEspecialidad = new JTextField(20);
+
+        agregarCampo(panel, restricciones, new JLabel("Nombre:"), txtGuiaNombre, 0);
+        agregarCampo(panel, restricciones, new JLabel("RUT:"), txtGuiaRut, 1);
+        agregarCampo(panel, restricciones, new JLabel("Empresa:"), txtGuiaEmpresa, 2);
+        agregarCampo(panel, restricciones, new JLabel("Especialidad:"), txtGuiaEspecialidad, 3);
+        agregarEspacioInferior(panel, 4);
+
+        return panel;
+    }
+
+    private JPanel crearPanelColaborador() {
+
+        JPanel panel = new JPanel(new GridBagLayout());
+
+        GridBagConstraints restricciones = crearRestricciones();
+
+        txtColaboradorNombre = new JTextField(20);
+        txtColaboradorRut = new JTextField(20);
+        txtColaboradorEmpresa = new JTextField(20);
+        txtColaboradorTrabajo = new JTextField(20);
+
+        agregarCampo(panel, restricciones, new JLabel("Nombre:"), txtColaboradorNombre, 0);
+        agregarCampo(panel, restricciones, new JLabel("RUT:"), txtColaboradorRut, 1);
+        agregarCampo(panel, restricciones, new JLabel("Empresa:"), txtColaboradorEmpresa, 2);
+        agregarCampo(panel, restricciones, new JLabel("Trabajo:"), txtColaboradorTrabajo, 3);
+        agregarEspacioInferior(panel, 4);
+
+        return panel;
+    }
+
+    private JPanel crearPanelVehiculo() {
+
+        JPanel panel = new JPanel(new GridBagLayout());
+
+        GridBagConstraints restricciones = crearRestricciones();
+
+        txtVehiculoMarca = new JTextField(20);
+        txtVehiculoModelo = new JTextField(20);
+        txtVehiculoCapacidad = new JTextField(20);
+
+        agregarCampo(panel, restricciones, new JLabel("Marca:"), txtVehiculoMarca, 0);
+        agregarCampo(panel, restricciones, new JLabel("Modelo:"), txtVehiculoModelo, 1);
+        agregarCampo(panel, restricciones, new JLabel("Capacidad:"), txtVehiculoCapacidad, 2);
+        agregarEspacioInferior(panel, 3);
+
+        return panel;
+    }
+
+    private JPanel crearPanelCliente() {
+
+        JPanel panel = new JPanel(new GridBagLayout());
+
+        GridBagConstraints restricciones = crearRestricciones();
+
+        txtClienteNombre = new JTextField(20);
+        txtClienteRut = new JTextField(20);
+        txtClienteEmpresa = new JTextField(20);
+        txtClienteContactoEmergencia = new JTextField(20);
+        txtClienteNecesidadesEspeciales = new JTextField(20);
+
+        agregarCampo(panel, restricciones, new JLabel("Nombre:"), txtClienteNombre, 0);
+        agregarCampo(panel, restricciones, new JLabel("RUT:"), txtClienteRut, 1);
+        agregarCampo(panel, restricciones, new JLabel("Empresa:"), txtClienteEmpresa, 2);
+        agregarCampo(panel, restricciones, new JLabel("Contacto de emergencia:"), txtClienteContactoEmergencia, 3);
+        agregarCampo(panel, restricciones, new JLabel("Necesidades especiales:"), txtClienteNecesidadesEspeciales, 4);
+        agregarEspacioInferior(panel, 5);
+
+        return panel;
     }
 
     private void agregarCampo(
@@ -135,12 +270,56 @@ public class VentanaPrincipal extends JFrame {
         panel.add(campo, restricciones);
     }
 
+    private void limpiarTextFields(JTextField... campos) {
+        for (JTextField campo : campos) {
+            campo.setText("");
+        }
+    }
 
     public void limpiarCampos() {
-        txtUno.setText("");
-        txtDos.setText("");
-        txtTres.setText("");
-        cmbTipo.setSelectedIndex(0);
+        String entidadSeleccionada = cmbTipo.getSelectedItem().toString();
+
+        switch (entidadSeleccionada) {
+            case "Guía":
+                limpiarTextFields(
+                        txtGuiaNombre,
+                        txtGuiaRut,
+                        txtGuiaEmpresa,
+                        txtGuiaEspecialidad
+                );
+                txtGuiaNombre.requestFocusInWindow();
+                break;
+
+            case "Colaborador Externo":
+                limpiarTextFields(
+                        txtColaboradorNombre,
+                        txtColaboradorRut,
+                        txtColaboradorEmpresa,
+                        txtColaboradorTrabajo
+                );
+                txtColaboradorNombre.requestFocusInWindow();
+                break;
+
+            case "Vehículo":
+                limpiarTextFields(
+                        txtVehiculoMarca,
+                        txtVehiculoModelo,
+                        txtVehiculoCapacidad
+                );
+                txtVehiculoMarca.requestFocusInWindow();
+                break;
+
+            case "Cliente":
+                limpiarTextFields(
+                        txtClienteNombre,
+                        txtClienteRut,
+                        txtClienteEmpresa,
+                        txtClienteContactoEmergencia,
+                        txtClienteNecesidadesEspeciales
+                );
+                txtClienteNombre.requestFocusInWindow();
+                break;
+        }
     }
 
     public void cargaDataDeArchivos() {
@@ -179,78 +358,156 @@ public class VentanaPrincipal extends JFrame {
 
     public void registrarEntidad(GestorEntidades ge) {
         String entidadSeleccionada = cmbTipo.getSelectedItem().toString();
+        boolean registrado = false;
+
         if (entidadSeleccionada.equals("Guía")) {
-            agregarGuia(ge);
+            registrado = agregarGuia(ge);
         } else if (entidadSeleccionada.equals("Colaborador Externo")) {
-            agregarColaborador(ge);
+            registrado = agregarColaborador(ge);
         } else if (entidadSeleccionada.equals("Vehículo")) {
-            agregarVehiculo(ge);
+            registrado = agregarVehiculo(ge);
+        } else if (entidadSeleccionada.equals("Cliente")) {
+            registrado = agregarCliente(ge);
         }
-        actualizarResumen(ge);
+
+        if (registrado) {
+            actualizarResumen(ge);
+        }
     }
 
-    public void agregarGuia(GestorEntidades ge) {
-        if (txtUno.getText().equals("") || txtUno.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El nombre de un Guía es obligatorio", "Error", JOptionPane.ERROR_MESSAGE);
-            txtUno.requestFocusInWindow();
-            throw new IllegalArgumentException("El nombre de un Guía es obligatorio");
-        } else if (txtDos.getText().equals("") || txtDos.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El nombre de la Empresa es obligatorio", "Error", JOptionPane.ERROR_MESSAGE);
-            txtDos.requestFocusInWindow();
-            throw new IllegalArgumentException("El nombre de la Empresa es obligatorio");
-        } else if (txtTres.getText().equals("") || txtTres.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "La Especialidad del Guía es obligatoria", "Error", JOptionPane.ERROR_MESSAGE);
-            txtDos.requestFocusInWindow();
-            throw new IllegalArgumentException("La Especialidad del Guía es obligatoria");
+    private boolean validarCampo(JTextField campo, String mensaje) {
+        if (campo.getText().trim().isEmpty()) {
+            JOptionPane.showMessageDialog( this, mensaje,"Error", JOptionPane.ERROR_MESSAGE);
+            campo.requestFocusInWindow();
+            return false;
         }
-        //ge.agregar( new Guia(txtUno.getText(), txtDos.getText(), txtTres.getText()));
+        return true;
     }
 
-    public void agregarColaborador(GestorEntidades ge) {
-        if (txtUno.getText().equals("") || txtUno.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El nombre de un Colaborador es obligatorio", "Error", JOptionPane.ERROR_MESSAGE);
-            txtUno.requestFocusInWindow();
-            throw new IllegalArgumentException("El nombre de un Colaborador es obligatorio");
-        } else if (txtDos.getText().equals("") || txtDos.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El nombre de la Empresa es obligatorio", "Error", JOptionPane.ERROR_MESSAGE);
-            txtDos.requestFocusInWindow();
-            throw new IllegalArgumentException("El nombre de la Empresa es obligatorio");
-        } else if (txtTres.getText().equals("") || txtTres.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El trabajo del Colaborador es obligatorio", "Error", JOptionPane.ERROR_MESSAGE);
-            txtDos.requestFocusInWindow();
-            throw new IllegalArgumentException("El trabajo del Colaborador es obligatorio");
+    public boolean agregarGuia(GestorEntidades ge) {
+        if (!validarCampo(txtGuiaNombre, "El nombre del Guía es obligatorio")) {
+            return false;
         }
-        //ge.agregar( new ColaboradorExterno(txtUno.getText(), txtDos.getText(), txtTres.getText()));
+
+        if (!validarCampo(txtGuiaRut, "El RUT del Guía es obligatorio")) {
+            return false;
+        }
+
+        if (!validarCampo(txtGuiaEmpresa, "La empresa es obligatoria")) {
+            return false;
+        }
+
+        if (!validarCampo(txtGuiaEspecialidad, "La especialidad es obligatoria")) {
+            return false;
+        }
+
+        Guia guia = new Guia(
+                txtGuiaNombre.getText().trim(),
+                txtGuiaRut.getText().trim(),
+                txtGuiaEmpresa.getText().trim(),
+                txtGuiaEspecialidad.getText().trim()
+        );
+
+        ge.agregar(guia);
+        return true;
     }
 
-    public void agregarVehiculo(GestorEntidades ge) {
-        int asientos = 0;
+    public boolean agregarColaborador(GestorEntidades ge) {
+        if (!validarCampo(txtColaboradorNombre, "El nombre del Colaborador es obligatorio")) {
+            return false;
+        }
+
+        if (!validarCampo(txtColaboradorRut, "El RUT del Colaborador es obligatorio")) {
+            return false;
+        }
+
+        if (!validarCampo(txtColaboradorEmpresa, "La empresa es obligatoria")) {
+            return false;
+        }
+
+        if (!validarCampo(txtColaboradorTrabajo, "El trabajo es obligatorio")) {
+            return false;
+        }
+
+        ColaboradorExterno colaborador = new ColaboradorExterno(
+                txtColaboradorNombre.getText().trim(),
+                txtColaboradorRut.getText().trim(),
+                txtColaboradorEmpresa.getText().trim(),
+                txtColaboradorTrabajo.getText().trim()
+        );
+
+        ge.agregar(colaborador);
+        return true;
+    }
+
+    public boolean agregarVehiculo(GestorEntidades ge) {
+        if (!validarCampo(txtVehiculoMarca, "La marca es obligatoria")) {
+            return false;
+        }
+
+        if (!validarCampo(txtVehiculoModelo, "El modelo es obligatorio")) {
+            return false;
+        }
+
+        if (!validarCampo(txtVehiculoCapacidad, "La capacidad es obligatoria")) {
+            return false;
+        }
+
+        int capacidad;
+
         try {
-            asientos = Integer.parseInt(txtTres.getText().trim());
-            if (asientos <= 0) {
-                JOptionPane.showMessageDialog(null, "Por favor el campo 'Capacidad' debe ser un valor numérico mayor a 0.", "Error", JOptionPane.ERROR_MESSAGE);
-                txtTres.requestFocusInWindow();
-                throw new IllegalArgumentException("Por favor el campo 'Capacidad' debe ser un valor numérico mayor a 0.");
+            capacidad = Integer.parseInt(txtVehiculoCapacidad.getText().trim());
+            if (capacidad <= 0) {
+                throw new NumberFormatException();
             }
         } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(null, "Por favor el campo 'Capacidad' debe ser un valor numérico.", "Error", JOptionPane.ERROR_MESSAGE);
-            txtTres.requestFocusInWindow();
-            throw new IllegalArgumentException("Por favor el campo 'Capacidad' debe ser un valor numérico.");
+
+            JOptionPane.showMessageDialog( this, "La capacidad debe ser un número entero mayor a 0.", "Error", JOptionPane.ERROR_MESSAGE);
+            txtVehiculoCapacidad.requestFocusInWindow();
+            return false;
         }
-        if (txtUno.getText().equals("") || txtUno.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "La marca de un vehículo es obligatorio", "Error", JOptionPane.ERROR_MESSAGE);
-            txtUno.requestFocusInWindow();
-            throw new IllegalArgumentException("La marca de un vehículo es obligatorio");
-        } else if (txtDos.getText().equals("") || txtDos.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "El modelo del vehículo es obligatorio", "Error", JOptionPane.ERROR_MESSAGE);
-            txtDos.requestFocusInWindow();
-            throw new IllegalArgumentException("El modelo del vehículo es obligatorio");
-        } else if (txtTres.getText().equals("") || txtTres.getText().isEmpty()) {
-            JOptionPane.showMessageDialog(this, "La capacidad del vehículo es obligatoria", "Error", JOptionPane.ERROR_MESSAGE);
-            txtDos.requestFocusInWindow();
-            throw new IllegalArgumentException("La capacidad del vehículo es obligatoria");
+
+        Vehiculo vehiculo = new Vehiculo(
+                txtVehiculoMarca.getText().trim(),
+                txtVehiculoModelo.getText().trim(),
+                capacidad
+        );
+        ge.agregar(vehiculo);
+        return true;
+    }
+
+    public boolean agregarCliente(GestorEntidades ge) {
+
+        if (!validarCampo(txtClienteNombre, "El nombre del Cliente es obligatorio")) {
+            return false;
         }
-        ge.agregar( new Vehiculo(txtUno.getText(), txtDos.getText(), asientos));
+
+        if (!validarCampo(txtClienteRut, "El RUT del Cliente es obligatorio")) {
+            return false;
+        }
+
+        if (!validarCampo(txtClienteEmpresa, "La empresa es obligatoria")) {
+            return false;
+        }
+
+        if (!validarCampo(txtClienteContactoEmergencia, "El contacto de emergencia es obligatorio")) {
+            return false;
+        }
+
+        if (!validarCampo(txtClienteContactoEmergencia, "Las necesidades especiales son obligatorias")) {
+            return false;
+        }
+
+        Cliente cliente = new Cliente(
+                txtClienteNombre.getText().trim(),
+                txtClienteRut.getText().trim(),
+                txtClienteEmpresa.getText().trim(),
+                txtClienteContactoEmergencia.getText().trim(),
+                txtClienteNecesidadesEspeciales.getText().trim()
+        );
+
+        ge.agregar(cliente);
+        return true;
     }
 
     public void cargarResumen(GestorEntidades ge) {
@@ -262,20 +519,11 @@ public class VentanaPrincipal extends JFrame {
         limpiarCampos();
     }
 
+    /**
+     * Metodo que cambia los campos a mostrar dependiendo de la seleccion en el combobox
+     */
     public void nuevaSeleccionEntidad() {
         String entidadSeleccionada = cmbTipo.getSelectedItem().toString();
-        if (entidadSeleccionada.equals("Guía")) {
-            lblUno.setText("Nombre:");
-            lblDos.setText("Empresa:");
-            lblTres.setText("Especialidad:");
-        } else if (entidadSeleccionada.equals("Colaborador Externo")) {
-            lblUno.setText("Nombre:");
-            lblDos.setText("Empresa:");
-            lblTres.setText("Trabajo:");
-        } else if (entidadSeleccionada.equals("Vehículo")) {
-            lblUno.setText("Marca:");
-            lblDos.setText("Modelo:");
-            lblTres.setText("Capacidad:");
-        }
+        cardLayout.show(panelCampos, entidadSeleccionada);
     }
 }
